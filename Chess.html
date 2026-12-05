@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KnightMoves – Play Chess Online</title>
+  <meta name="description" content="Play chess online, solve puzzles, learn new skills and join tournaments.">
+  <link rel="icon" href="images/chess-assets/logo.svg">
+  <link rel="stylesheet" href="/Chess.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a href="#home" class="brand"><img src="images/chess-assets/logo.svg" alt="" width="32" height="32"><span>KnightMoves</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="#home">Play</a></li>
+          <li><a href="#features">Puzzles</a></li>
+          <li><a href="#features">Learn</a></li>
+          <li><a href="#features">Tournaments</a></li>
+        </ul>
+        <div class="nav-actions" id="navGuest">
+          <button class="btn btn-ghost" data-auth="login">Log In</button>
+          <button class="btn btn-primary" data-auth="signup">Sign Up</button>
+        </div>
+        <div class="nav-actions" id="navUser" hidden>
+          <button class="btn btn-ghost" id="navUserBtn"></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="shell">
+
+        <!-- Left: game settings -->
+        <aside class="panel settings" aria-labelledby="settingsTitle">
+          <h2 id="settingsTitle">Game settings</h2>
+          <div class="field">
+            <span class="label">Time control</span>
+            <div class="seg" data-setting="time">
+              <button type="button" data-value="60" aria-pressed="false">1 min</button>
+              <button type="button" data-value="180" aria-pressed="false">3 min</button>
+              <button type="button" data-value="600" aria-pressed="true">10 min</button>
+              <button type="button" data-value="1800" aria-pressed="false">30 min</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Play as</span>
+            <div class="seg" data-setting="side">
+              <button type="button" data-value="white" aria-pressed="true">White</button>
+              <button type="button" data-value="black" aria-pressed="false">Black</button>
+              <button type="button" data-value="random" aria-pressed="false">Random</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Board theme</span>
+            <div class="seg" data-setting="theme">
+              <button type="button" data-value="green" aria-pressed="true">Green</button>
+              <button type="button" data-value="brown" aria-pressed="false">Brown</button>
+              <button type="button" data-value="blue" aria-pressed="false">Blue</button>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="coords" checked> Show coordinates</label>
+          <button class="btn btn-primary btn-block btn-lg" id="playNow">Play Now</button>
+        </aside>
+
+        <!-- Centre: heading + board -->
+        <div class="stage">
+          <h1>Play chess online</h1>
+          <p class="tagline">Join millions of players. Practice on the board below.</p>
+          <div class="clock" id="clockTop"><span>Opponent</span><b id="timeTop">10:00</b></div>
+          <div class="board-wrap" id="boardWrap">
+            <div id="chessboard" class="chessboard" data-theme="green" role="grid" aria-label="Chessboard"></div>
+          </div>
+          <div class="clock" id="clockBottom"><span id="bottomName">You</span><b id="timeBottom">10:00</b></div>
+          <div class="board-bar">
+            <p class="status" id="boardStatus" aria-live="polite">White to move</p>
+            <div class="board-buttons">
+              <button class="btn btn-ghost btn-sm" id="flipBoard">Flip</button>
+              <button class="btn btn-ghost btn-sm" id="resetBoard">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: login / account -->
+        <aside class="panel account" id="account" aria-labelledby="accountTitle">
+          <div id="guestView">
+            <h2 id="accountTitle">Log in</h2>
+            <form id="authForm" novalidate>
+              <label>Username<input type="text" id="username" autocomplete="username"></label>
+              <label id="emailRow" hidden>Email<input type="email" id="email" autocomplete="email"></label>
+              <label>Password<input type="password" id="password" autocomplete="current-password"></label>
+              <p class="error" id="authError" role="alert"></p>
+              <button type="submit" class="btn btn-primary btn-block" id="authSubmit">Log in</button>
+            </form>
+            <p class="switch"><span id="authSwitchText">New here?</span> <button type="button" class="link-btn" id="authSwitch">Sign up</button></p>
+          </div>
+          <div id="userView" hidden>
+            <h2>Account</h2>
+            <div class="profile">
+              <div class="avatar" id="avatar">K</div>
+              <div><strong id="userName"></strong><p class="muted" id="since"></p></div>
+            </div>
+            <dl class="stats">
+              <div><dt>Rating</dt><dd>800</dd></div>
+              <div><dt>Games started</dt><dd id="statGames">0</dd></div>
+              <div><dt>Moves played</dt><dd id="statMoves">0</dd></div>
+            </dl>
+            <button class="btn btn-ghost btn-block" id="logout">Log out</button>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="wrap">
+        <h2 class="section-title">Everything you need to improve</h2>
+        <div class="card-grid">
+          <article class="card" tabindex="0" data-msg="Looking for an opponent...">
+            <img src="images/chess-assets/icon-play.svg" alt="" width="40" height="40">
+            <h3>Play Online</h3>
+            <p>Find an opponent at your level, from 1-minute blitz to long games.</p>
+          </article>
+          <article class="card" tabindex="0" data-msg="Loading today's puzzle...">
+            <img src="images/chess-assets/icon-puzzle.svg" alt="" width="40" height="40">
+            <h3>Puzzles</h3>
+            <p>Sharpen your tactics with a new puzzle every day.</p>
+          </article>
+          <article class="card" tabindex="0" data-msg="Opening the lesson library...">
+            <img src="images/chess-assets/icon-lessons.svg" alt="" width="40" height="40">
+            <h3>Lessons</h3>
+            <p>Learn openings, endgames and strategy in short lessons.</p>
+          </article>
+          <article class="card" tabindex="0" data-msg="Showing upcoming tournaments...">
+            <img src="images/chess-assets/icon-trophy.svg" alt="" width="40" height="40">
+            <h3>Tournaments</h3>
+            <p>Join daily arenas and weekend events and climb the leaderboard.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap cta-inner">
+        <div>
+          <h2>Ready to play?</h2>
+          <p class="muted">Create a free account and start your first game.</p>
+        </div>
+        <button class="btn btn-primary btn-lg" data-auth="signup">Sign Up Free</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a href="#home" class="brand"><img src="images/chess-assets/logo.svg" alt="" width="28" height="28"><span>KnightMoves</span></a>
+        <p class="muted">A student project inspired by Chess.com.</p>
+      </div>
+      <div><h4>Play</h4><ul><li><a href="#home">Practice board</a></li><li><a href="#features">Puzzles</a></li><li><a href="#features">Tournaments</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#features">Lessons</a></li><li><a href="#features">Openings</a></li><li><a href="#features">Endgames</a></li></ul></div>
+      <div><h4>Follow us</h4>
+        <ul class="social">
+          <li><a href="https://x.com" target="_blank" rel="noopener" aria-label="X">X</a></li>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">in</a></li>
+          <li><a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">&#9654;</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright wrap">&copy; <span id="year">2026</span> KnightMoves. Educational project inspired by Chess.com.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/Chess.js"></script>
+</body>
+</html>
